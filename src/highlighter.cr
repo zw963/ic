@@ -184,8 +184,10 @@ class IC::Highlighter
         end
       when .instance_var?, .class_var?
         io << token.value
-      when .global?, .global_match_data_index?
+      when .global?
         io << token.value
+      when .global_match_data_index?
+        io << '$' << token.value
       when .underscore?
         io << "_"
         # These operators should not be colored:
